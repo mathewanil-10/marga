@@ -1,0 +1,32 @@
+{
+  "name": "ai-commute-cost-optimizer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "server:express": "node express-server/server.js",
+    "dev:express": "node --watch express-server/server.js",
+    "json-server": "json-server --watch db.json --port 4000",
+    "start": "python backend/server.py",
+    "dev": "python -m uvicorn backend.server:app --port 8000 --reload",
+    "test": "python test_endpoints.py",
+    "start:node": "node backend/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.20.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.0",
+    "express": "^5.2.1",
+    "json-server": "^0.17.4"
+  },
+  "allowScripts": {
+    "puppeteer@25.16.0": true
+  },
+  "devDependencies": {
+    "puppeteer": "^25.17.0"
+  }
+}

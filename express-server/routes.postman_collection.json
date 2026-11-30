@@ -1,0 +1,229 @@
+{
+  "info": {
+    "_postman_id": "marga-express-routes-crud",
+    "name": "MARGA - Exercise 8 Routes CRUD API",
+    "description": "Collection of REST API requests for MARGA Express.js + Mongoose + MongoDB Atlas CRUD backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "routeId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Verify server health and MongoDB connection state"
+      }
+    },
+    {
+      "name": "02. Seed Baseline Routes",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes/seed?force=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes", "seed"],
+          "query": [
+            {
+              "key": "force",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Populates database with realistic Bengaluru demo routes"
+      }
+    },
+    {
+      "name": "03. Get All Routes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes"]
+        },
+        "description": "Fetches all saved routes sorted by newest first"
+      }
+    },
+    {
+      "name": "04. Filter Routes by Mode",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes?mode=metro",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes"],
+          "query": [
+            {
+              "key": "mode",
+              "value": "metro"
+            }
+          ]
+        },
+        "description": "Filter routes by transit mode (metro, bus, cab, auto, bike, walking)"
+      }
+    },
+    {
+      "name": "05. Filter Routes by Origin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes?origin=Indiranagar",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes"],
+          "query": [
+            {
+              "key": "origin",
+              "value": "Indiranagar"
+            }
+          ]
+        },
+        "description": "Filter routes starting from a specific origin (case-insensitive partial match)"
+      }
+    },
+    {
+      "name": "06. Global Search Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes?q=Whitefield",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes"],
+          "query": [
+            {
+              "key": "q",
+              "value": "Whitefield"
+            }
+          ]
+        },
+        "description": "Search across origin, destination, mode, and trafficLevel"
+      }
+    },
+    {
+      "name": "07. Create New Route (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"Hebbal Flyover\",\n  \"destination\": \"Koramangala 5th Block\",\n  \"mode\": \"cab\",\n  \"cost\": 310,\n  \"duration\": 42,\n  \"trafficLevel\": \"high\",\n  \"distance\": 19.4\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/routes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes"]
+        },
+        "description": "Create and persist a new route in MongoDB Atlas"
+      }
+    },
+    {
+      "name": "08. Get Route by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes/{{routeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes", "{{routeId}}"]
+        },
+        "description": "Retrieve specific route document by MongoDB ObjectId"
+      }
+    },
+    {
+      "name": "09. Update Route by ID (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cost\": 330,\n  \"duration\": 45,\n  \"trafficLevel\": \"high\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/routes/{{routeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes", "{{routeId}}"]
+        },
+        "description": "Update existing route fields in MongoDB"
+      }
+    },
+    {
+      "name": "10. Delete Route by ID (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes/{{routeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes", "{{routeId}}"]
+        },
+        "description": "Remove route document from MongoDB"
+      }
+    },
+    {
+      "name": "11. Validation Error - Invalid ID Format",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/routes/invalid-id-xyz",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes", "invalid-id-xyz"]
+        },
+        "description": "Tests 400 Bad Request response on malformed ObjectId"
+      }
+    },
+    {
+      "name": "12. Validation Error - Missing Required Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"Only Origin Provided\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/routes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "routes"]
+        },
+        "description": "Tests 400 Bad Request response on missing required fields"
+      }
+    }
+  ]
+}

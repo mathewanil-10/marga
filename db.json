@@ -1,0 +1,58 @@
+{
+  "routes": [
+    {
+      "id": 1,
+      "origin": "Indiranagar",
+      "destination": "MG Road",
+      "mode": "metro",
+      "cost": 30,
+      "duration": 15,
+      "trafficLevel": "low"
+    },
+    {
+      "id": 2,
+      "origin": "Whitefield",
+      "destination": "Electronic City",
+      "mode": "bus",
+      "cost": 45,
+      "duration": 50,
+      "trafficLevel": "high"
+    },
+    {
+      "id": 3,
+      "origin": "Koramangala",
+      "destination": "Hebbal",
+      "mode": "cab",
+      "cost": 280,
+      "duration": 35,
+      "trafficLevel": "medium"
+    },
+    {
+      "id": 4,
+      "origin": "Jayanagar",
+      "destination": "Vidhana Soudha",
+      "mode": "auto",
+      "cost": 85,
+      "duration": 22,
+      "trafficLevel": "medium"
+    },
+    {
+      "id": 5,
+      "origin": "HSR Layout",
+      "destination": "Bellandur",
+      "mode": "bike",
+      "cost": 35,
+      "duration": 12,
+      "trafficLevel": "low"
+    },
+    {
+      "id": 6,
+      "origin": "Cubbon Park",
+      "destination": "Brigade Road",
+      "mode": "walking",
+      "cost": 0,
+      "duration": 18,
+      "trafficLevel": "low"
+    }
+  ]
+}

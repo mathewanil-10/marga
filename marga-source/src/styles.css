@@ -1,0 +1,290 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-full: 9999px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-nav-muted: var(--nav-muted);
+  --color-nav-border: var(--nav-border);
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", "Sora", serif;
+  --font-body: "Plus Jakarta Sans", "Manrope", sans-serif;
+}
+
+:root {
+  /* Velvet Dark & Crimson Luxury Theme (Matching Chauffeur/Lamborghini Reference) */
+  --radius: 1.25rem;
+  
+  /* Deep warm obsidian / espresso background */
+  --background: oklch(0.13 0.018 35);           /* #120e0d */
+  --foreground: oklch(0.96 0.02 55);            /* #f6eee5 Champagne Cream */
+  
+  /* Elevated dark chocolate cards with subtle warm reflections */
+  --card: oklch(0.18 0.02 35);                  /* #1d1615 */
+  --card-foreground: oklch(0.96 0.02 55);
+  
+  --popover: oklch(0.18 0.02 35);
+  --popover-foreground: oklch(0.96 0.02 55);
+  
+  /* Ruby Velvet Crimson Primary */
+  --primary: oklch(0.54 0.22 25);               /* #c92a2a Crimson Velvet */
+  --primary-foreground: oklch(0.99 0 0);        /* Crisp white text */
+  
+  /* Warm Slate & Espresso Secondary */
+  --secondary: oklch(0.24 0.025 35);            /* #2a201e */
+  --secondary-foreground: oklch(0.92 0.03 55);
+  
+  --muted: oklch(0.21 0.02 35);                 /* #241c1a */
+  --muted-foreground: oklch(0.68 0.025 50);     /* #9e8f85 Warm Taupe */
+  
+  --accent: oklch(0.26 0.03 35);
+  --accent-foreground: oklch(0.96 0.02 55);
+  
+  --destructive: oklch(0.55 0.23 25);
+  --destructive-foreground: oklch(1 0 0);
+  
+  /* Subtle glass border */
+  --border: oklch(0.28 0.02 40 / 0.55);
+  --input: oklch(0.24 0.02 35);
+  --ring: oklch(0.54 0.22 25);
+  
+  /* Navigation Bar */
+  --nav: oklch(0.11 0.015 35 / 0.88);
+  --nav-foreground: oklch(0.96 0.02 55);
+  --nav-muted: oklch(0.68 0.025 50);
+  --nav-border: oklch(0.28 0.02 40 / 0.45);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.35 0.12 25 / 0.25), transparent 70%),
+      radial-gradient(circle at 100% 0%, oklch(0.32 0.08 45 / 0.15), transparent 45%);
+    min-height: 100vh;
+  }
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+/* Luxury UI Utilities */
+@utility velvet-pill {
+  border-radius: 9999px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s ease;
+  &:hover {
+    background: var(--color-secondary);
+    border-color: oklch(0.40 0.04 40 / 0.6);
+  }
+}
+
+@utility velvet-cta {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, oklch(0.58 0.22 25), oklch(0.48 0.20 25));
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 20px oklch(0.54 0.22 25 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.2);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px oklch(0.54 0.22 25 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.3);
+  }
+}
+
+@utility velvet-card {
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 36px oklch(0.08 0.02 35 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.05);
+  transition: all 0.25s ease;
+  &:hover {
+    border-color: oklch(0.38 0.04 40 / 0.8);
+    box-shadow: 0 18px 48px oklch(0.08 0.02 35 / 0.75), inset 0 1px 0 oklch(1 0 0 / 0.08);
+  }
+}
+
+@utility planner-surface {
+  border-radius: 1.75rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px oklch(0.08 0.02 35 / 0.75), inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+
+@utility planner-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-muted-foreground);
+}
+
+@utility route-card {
+  display: block;
+  border-radius: 1.25rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px oklch(0.08 0.02 35 / 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: oklch(0.40 0.05 35);
+    box-shadow: 0 16px 40px oklch(0.08 0.02 35 / 0.7);
+  }
+}
+
+@utility route-card-selected {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 25px oklch(0.54 0.22 25 / 0.25);
+}
+
+@utility section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: oklch(0.78 0.08 55);
+}
+
+@utility metric-chip {
+  border-radius: 9999px;
+  background: oklch(1 0 0 / 0.06);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+@utility metric-chip-good {
+  background: oklch(0.54 0.22 25 / 0.18);
+  border-color: oklch(0.54 0.22 25 / 0.4);
+  color: oklch(0.85 0.12 25);
+}
+
+@utility journey-timeline {
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px oklch(0.08 0.02 35 / 0.6);
+}
+
+@utility timeline-dot {
+  display: block;
+  width: 0.65rem;
+  height: 0.65rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+
+@utility timeline-line {
+  margin-block: 0.25rem;
+  width: 1px;
+  flex: 1;
+  background: var(--color-border);
+}
+
+@utility timeline-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  span:first-child { font-weight: 700; color: var(--color-foreground); }
+  span:last-child { color: var(--color-muted-foreground); }
+}
+
+@utility story-link {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.4rem;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: right;
+    background: var(--color-primary);
+    transition: transform 0.25s ease;
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@utility hero-rise { animation: hero-rise 0.7s ease-out both; }
+@utility hero-pan { animation: hero-pan 24s ease-in-out infinite alternate; }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-pan {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08); }
+}
+
+@media (min-width: 640px) {
+  .planner-surface { padding: 2rem; }
+  .journey-timeline { padding: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

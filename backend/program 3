@@ -1,0 +1,175 @@
+const cardsContainerRef = useRef<HTMLDivElement>(null);
+
+useEffect(() => {
+  const fromEl = fromRef.current;
+  const toEl = toRef.current;
+  const formEl = formRef.current;
+  const prefEl = prefGroupRef.current;
+  const feedbackEl = feedbackRef.current;
+  const prefFeedbackEl = prefFeedbackRef.current;
+  const formMsgEl = formMsgRef.current;
+  const cardsContainer = cardsContainerRef.current;
+
+  if (
+    !fromEl ||
+    !toEl ||
+    !formEl ||
+    !prefEl ||
+    !feedbackEl ||
+    !prefFeedbackEl ||
+    !formMsgEl
+  ) {
+    return;
+  }
+
+  const handleInput = () => {
+    feedbackEl.innerHTML = `
+      <span class="text-xs font-medium text-muted-foreground">
+        Starting location:
+        <strong class="text-foreground">${fromEl.value}</strong>
+        &nbsp;|&nbsp;
+        Destination:
+        <strong class="text-foreground">${toEl.value}</strong>
+      </span>
+    `;
+  };
+
+  fromEl.addEventListener("input", handleInput);
+  toEl.addEventListener("input", handleInput);
+
+  const handleFocus = (e: Event) => {
+    (e.target as HTMLElement).style.boxShadow =
+      "0 0 0 2px hsl(var(--primary))";
+  };
+
+  const handleBlur = (e: Event) => {
+    (e.target as HTMLElement).style.boxShadow = "none";
+  };
+
+  fromEl.addEventListener("focus", handleFocus);
+  fromEl.addEventListener("blur", handleBlur);
+  toEl.addEventListener("focus", handleFocus);
+  toEl.addEventListener("blur", handleBlur);
+
+  const handleChange = (e: Event) => {
+    const target = e.target as HTMLInputElement;
+
+    if (target.name === "preference") {
+      prefFeedbackEl.innerHTML = `
+        <span class="text-xs font-medium text-muted-foreground mt-1 block px-2">
+          Selected preference:
+          <strong class="text-foreground capitalize">
+            ${target.value}
+          </strong>
+        </span>
+      `;
+    }
+  };
+
+  prefEl.addEventListener("change", handleChange);
+
+  const selectedPreference = prefEl.querySelector(
+    'input:checked'
+  ) as HTMLInputElement;
+
+  prefFeedbackEl.innerHTML = `
+    <span class="text-xs font-medium text-muted-foreground mt-1 block px-2">
+      Selected preference:
+      <strong class="text-foreground capitalize">
+        ${selectedPreference?.value || "fastest"}
+      </strong>
+    </span>
+  `;
+
+  const handleSubmit = (e: Event) => {
+    e.preventDefault();
+
+    const f = fromEl.value.trim();
+    const t = toEl.value.trim();
+
+    const p = (
+      prefEl.querySelector('input:checked') as HTMLInputElement
+    )?.value;
+
+    if (!f || !t || !p) {
+      formMsgEl.innerHTML = `
+        <div class="mt-4 p-3 bg-destructive/15 text-destructive text-sm font-bold rounded-xl border border-destructive/20 shadow-sm text-center">
+          Please provide Source, Destination, and Preference.
+        </div>
+      `;
+
+      return;
+    }
+
+    formMsgEl.innerHTML = `
+      <div class="mt-4 p-3 bg-green-500/15 text-green-700 text-sm font-bold rounded-xl border border-green-500/20 shadow-sm text-center">
+        Success: Planning journey from ${f} to ${t}...
+      </div>
+    `;
+
+    setTimeout(() => {
+      navigate({
+        to: "/results",
+        search: {
+          from: f,
+          to: t,
+          preference: p as Preference
+        }
+      });
+    }, 1200);
+  };
+
+  formEl.addEventListener("submit", handleSubmit);
+
+  let handleMouseOver: ((e: MouseEvent) => void) | undefined;
+  let handleMouseOut: ((e: MouseEvent) => void) | undefined;
+
+  if (cardsContainer) {
+    handleMouseOver = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement).closest(
+        ".route-card"
+      ) as HTMLElement;
+
+      if (card) {
+        card.style.transform = "translateY(-6px)";
+        card.style.boxShadow =
+          "0 12px 24px -10px rgba(var(--primary), 0.3)";
+        card.style.transition =
+          "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)";
+      }
+    };
+
+    handleMouseOut = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement).closest(
+        ".route-card"
+      ) as HTMLElement;
+
+      if (card) {
+        card.style.transform = "";
+        card.style.boxShadow = "";
+      }
+    };
+
+    cardsContainer.addEventListener("mouseover", handleMouseOver);
+    cardsContainer.addEventListener("mouseout", handleMouseOut);
+  }
+
+  return () => {
+    fromEl.removeEventListener("input", handleInput);
+    toEl.removeEventListener("input", handleInput);
+
+    fromEl.removeEventListener("focus", handleFocus);
+    fromEl.removeEventListener("blur", handleBlur);
+
+    toEl.removeEventListener("focus", handleFocus);
+    toEl.removeEventListener("blur", handleBlur);
+
+    prefEl.removeEventListener("change", handleChange);
+    formEl.removeEventListener("submit", handleSubmit);
+
+    if (cardsContainer && handleMouseOver && handleMouseOut) {
+      cardsContainer.removeEventListener("mouseover", handleMouseOver);
+      cardsContainer.removeEventListener("mouseout", handleMouseOut);
+    }
+  };
+}, [navigate, options]);
